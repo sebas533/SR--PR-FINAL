@@ -1,6 +1,6 @@
 # 🔐 Laboratorio M4 — Administración Centralizada con RADIUS y Roles
 
-> **Curso:** Hacking Ético 1 | **Matrícula:** 2168  
+> **Curso:** SR | **Matrícula:** 2168  
 > **Repositorio:** [SR--PR-FINAL](https://github.com/sebas533/SR--PR-FINAL)
 
 ---
