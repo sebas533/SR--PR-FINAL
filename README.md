@@ -133,7 +133,7 @@ SR--PR-FINAL/
 
 **localadmin entra en SW con servidor apagado:**
 
-![Local SW](https://raw.githubusercontent.com/sebas533/SR--PR-FINAL/main/PR-FINAL/localadmin%20entra%2C%20sv%20apagado%20S....png)
+![Local SW](https://raw.githubusercontent.com/sebas533/SR--PR-FINAL/main/PR-FINAL/localadmin%20entra%2C%20sv%20apagado%20SW.png)
 
 **Show AAA servers — RADIUS marcado como DOWN:**
 
