@@ -1,0 +1,82 @@
+1 — Topología e IPs
+# En R1
+show ip interface brief
+show running-config | section hostname
+
+# En SW
+show ip interface brief
+show running-config | section hostname
+2 — RADIUS funcionando — SSH con cuenta de dominio
+bash
+# Desde Ubuntu — los 3 niveles en R1
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc usr-nivel15@10.21.68.1
+# password: Nivel15!
+show privilege
+exit
+
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc usr-nivel7@10.21.68.1
+# password: Nivel7!
+show privilege
+exit
+
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc usr-nivel1@10.21.68.1
+# password: Nivel1!
+# el prompt R1-2168> confirma nivel 1
+exit
+bash
+# Los 3 niveles en SW
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc usr-nivel15@10.21.68.2
+# password: Nivel15!
+show privilege
+exit
+
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc usr-nivel7@10.21.68.2
+# password: Nivel7!
+show privilege
+exit
+
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc usr-nivel1@10.21.68.2
+# password: Nivel1!
+exit
+3 — Nivel 7 no puede conf t
+bash
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc usr-nivel7@10.21.68.1
+# password: Nivel7!
+show privilege
+configure terminal
+# debe decir: % Authorization failed
+show running-config
+# esto sí funciona (está en privilege 7)
+exit
+4 — Respaldo local servidor APAGADO
+# Apagar WinServer en VMware
+# Esperar 10 segundos
+# Desde Ubuntu:
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc localadmin@10.21.68.1
+# password: 1234
+show privilege
+# debe decir 15
+exit
+
+# En R1 mostrar que RADIUS cayó:
+show aaa servers
+# Encender WinServer nuevamente
+5 — Login block-for
+bash
+# Desde Ubuntu — 3 intentos fallidos rápido
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa -oCiphers=+aes128-cbc,3des-cbc,aes192-cbc,aes256-cbc malo@10.21.68.1
+# password: cualquier cosa → Enter
+# repetir 3 veces seguidas
+# En consola R1 inmediatamente después:
+show login
+show logging | include QUIET
+6 — Auditoría en router
+# En R1:
+show logging
+7 — Auditoría en WinServer — Visor de eventos
+Visor de eventos → Registros de Windows → Seguridad
+→ Filtrar por ID 6272  (acceso concedido)
+→ abrir un evento → mostrar el usuario y la directiva aplicada
+
+→ Filtrar por ID 6273  (acceso denegado)
+→ mostrar los intentos fallidos
