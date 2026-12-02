@@ -109,7 +109,7 @@ SR--PR-FINAL/
 
 **Directivas de red configuradas en NPS:**
 
-![Directivas de red](https://raw.githubusercontent.com/sebas533/SR--PR-FINAL/main/PR-FINAL/Directivas%20de%20red.png)
+![Directivas de red](https://raw.githubusercontent.com/sebas533/SR--PR-FINAL/main/PR-FINAL/DIrectivas%20de%20red.png)
 
 **Nivel 7 — puede `show running-config` pero NO puede `configure terminal`:**
 
